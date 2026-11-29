@@ -1515,104 +1515,10 @@ setInterval(function () {
     askInput.parentElement.style.gap = "6px";
   }
 
-  // Lock scroll to the FIRST LINE (top) of a newly added AI answer
-  var knownReplyCount = 0;
-  var lockUntilTime = 0;
-
-  function getReplyBlocks() {
-    return Array.from(
-      document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg'], [class*='response']")
-    ).filter(function (el) {
-      return el.offsetHeight > 45 && el.innerText && el.innerText.trim().length > 12;
-    });
-  }
-
-  function pinAnswerStart() {
-    keepAskRowClean();
-
-    var replies = getReplyBlocks();
-    if (!replies.length) return;
-
-    if (replies.length > knownReplyCount) {
-      knownReplyCount = replies.length;
-      lockUntilTime = Date.now() + 4000;
-    }
-
-    if (Date.now() < lockUntilTime) {
-      var latest = replies[replies.length - 1];
-      var rect = latest.getBoundingClientRect();
-      var headerSpace = 84;
-
-      var targetPageY = window.scrollY + rect.top - headerSpace;
-      window.scrollTo(0, Math.max(0, targetPageY));
-
-      var parent = latest.parentElement;
-      while (parent && parent !== document.body) {
-        var cs = window.getComputedStyle(parent);
-        if ((cs.overflowY === "auto" || cs.overflowY === "scroll") && parent.scrollHeight > parent.clientHeight) {
-          var pRect = parent.getBoundingClientRect();
-          var lRect = latest.getBoundingClientRect();
-          parent.scrollTop += (lRect.top - pRect.top) - 16;
-        }
-        parent = parent.parentElement;
-      }
-    }
-  }
-
-  pinAnswerStart();
-  setInterval(pinAnswerStart, 140);
-})();
-</script> 
-  
-  <!-- Clean First-Line Jump Once (Zero Shake) -->
-<script>
-(function () {
-  var lastCount = 0;
-
-  function findAnswerNodes() {
-    return Array.from(
-      document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg'], [class*='response'], [class*='message']")
-    ).filter(function (el) {
-      var txt = (el.innerText || "").trim();
-      return el.offsetHeight > 50 && txt.length > 20;
-    });
-  }
-
-  function jumpToFirstLine(el) {
-    if (!el) return;
-
-    // 1. Try scrolling scrollable parent container to show top of answer
-    var parent = el.parentElement;
-    while (parent && parent !== document.body && parent !== document.documentElement) {
-      var st = window.getComputedStyle(parent);
-      if ((st.overflowY === "auto" || st.overflowY === "scroll") && parent.scrollHeight > parent.clientHeight) {
-        var pRect = parent.getBoundingClientRect();
-        var eRect = el.getBoundingClientRect();
-        parent.scrollTop = Math.max(0, parent.scrollTop + (eRect.top - pRect.top) - 18);
-      }
-      parent = parent.parentElement;
-    }
-
-    // 2. Also position window cleanly below top bar
-    var topY = window.scrollY + el.getBoundingClientRect().top - 82;
-    window.scrollTo({ top: Math.max(0, topY), behavior: "auto" });
-  }
-
-  setInterval(function () {
-    var nodes = findAnswerNodes();
-    if (!nodes.length) return;
-
-    if (nodes.length > lastCount) {
-      lastCount = nodes.length;
-      var target = nodes[nodes.length - 1];
-
-      // Wait until reply text starts rendering, then jump once cleanly
-      setTimeout(function () {
-        jumpToFirstLine(target);
-      }, 650);
-    }
-  }, 600);
+keepAskRowClean();
+  setInterval(keepAskRowClean, 400);
 })();
 </script>
+  
 </body> 
 </html> 
