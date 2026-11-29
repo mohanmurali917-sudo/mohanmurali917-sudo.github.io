@@ -1503,19 +1503,6 @@ setInterval(function () {
     });
   }
 
-  function keepAskRowClean() {
-    var askInput = document.querySelector(
-      "textarea[placeholder*='Ask'], textarea[placeholder*='ask'], input[placeholder*='Ask'], input[placeholder*='ask']"
-    );
-    if (!askInput || !askInput.parentElement) return;
-    askInput.parentElement.style.display = "flex";
-    askInput.parentElement.style.alignItems = "center";
-    askInput.parentElement.style.flexDirection = "row";
-    askInput.parentElement.style.width = "100%";
-    askInput.parentElement.style.gap = "6px";
-  }
-
-keepAskRowClean();
   
 })();
 </script>
