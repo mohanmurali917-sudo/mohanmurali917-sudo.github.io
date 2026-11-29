@@ -1140,16 +1140,8 @@
     // 2. Clean extra }] brackets safely from visible text
     cleanTextNodes(chat);
 
-    // 3. Replace Thinking... loader with galloping Mad Horse
-    chat.querySelectorAll(".msg").forEach(function (msgEl) {
-      if (msgEl.textContent && msgEl.innerHTML.includes("Thinking")) {
-        msgEl.innerHTML =
-          '<div style="display:flex;align-items:center;gap:10px;color:#fbbf24;font-weight:800;">' +
-            '<span class="horse-anim">🐎</span>' +
-            '<span>M³ Nexus is galloping...</span>' +
-          '</div>';
-      }
-    });
+    
+  
   }
 
   window.addEventListener("DOMContentLoaded", syncM3UI);
