@@ -1278,7 +1278,22 @@
     setInterval(hideTopChips, 1500);
   });
 })();
-  </script>
+  </script> 
   
+ <script>
+(function () {
+  function hideStrayCSS() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.indexOf("madHorseRun") !== -1) {
+        node.nodeValue = "";
+      }
+    }
+  }
+  hideStrayCSS();
+  setInterval(hideStrayCSS, 500);
+})();
+  </script> 
 </body> 
 </html> 
