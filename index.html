@@ -1564,35 +1564,54 @@ setInterval(function () {
 })();
 </script> 
   
-  <!-- Answer First-Line Scroll Only -->
+  <!-- Clean First-Line Jump Once (Zero Shake) -->
 <script>
 (function () {
-  var prevCount = 0;
-  var holdUntil = 0;
+  var lastCount = 0;
 
-  function getAnswers() {
+  function findAnswerNodes() {
     return Array.from(
-      document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg'], [class*='response']")
+      document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg'], [class*='response'], [class*='message']")
     ).filter(function (el) {
-      return el.offsetHeight > 45 && el.innerText && el.innerText.trim().length > 12;
+      var txt = (el.innerText || "").trim();
+      return el.offsetHeight > 50 && txt.length > 20;
     });
   }
 
+  function jumpToFirstLine(el) {
+    if (!el) return;
+
+    // 1. Try scrolling scrollable parent container to show top of answer
+    var parent = el.parentElement;
+    while (parent && parent !== document.body && parent !== document.documentElement) {
+      var st = window.getComputedStyle(parent);
+      if ((st.overflowY === "auto" || st.overflowY === "scroll") && parent.scrollHeight > parent.clientHeight) {
+        var pRect = parent.getBoundingClientRect();
+        var eRect = el.getBoundingClientRect();
+        parent.scrollTop = Math.max(0, parent.scrollTop + (eRect.top - pRect.top) - 18);
+      }
+      parent = parent.parentElement;
+    }
+
+    // 2. Also position window cleanly below top bar
+    var topY = window.scrollY + el.getBoundingClientRect().top - 82;
+    window.scrollTo({ top: Math.max(0, topY), behavior: "auto" });
+  }
+
   setInterval(function () {
-    var list = getAnswers();
-    if (!list.length) return;
+    var nodes = findAnswerNodes();
+    if (!nodes.length) return;
 
-    if (list.length > prevCount) {
-      prevCount = list.length;
-      holdUntil = Date.now() + 2500;
-    }
+    if (nodes.length > lastCount) {
+      lastCount = nodes.length;
+      var target = nodes[nodes.length - 1];
 
-    if (Date.now() < holdUntil) {
-      var last = list[list.length - 1];
-      var y = window.scrollY + last.getBoundingClientRect().top - 80;
-      window.scrollTo(0, Math.max(0, y));
+      // Wait until reply text starts rendering, then jump once cleanly
+      setTimeout(function () {
+        jumpToFirstLine(target);
+      }, 650);
     }
-  }, 40);
+  }, 600);
 })();
 </script>
 </body> 
