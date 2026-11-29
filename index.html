@@ -1393,40 +1393,47 @@ setInterval(function () {
 
 
 
-  
-  
-<!-- M3 Nexus Clean Video Input + Top Scroll Lock -->
-<style id="m3SafeVideoFix">
-  /* 1. Hide top ad/floating containers by default; toggle with M³ button */
-  body.m3-clean-mode ins,
-  body.m3-clean-mode [id*="container-"],
-  body.m3-clean-mode iframe[src*="ad"],
-  body.m3-clean-mode iframe[src*="monetag"],
-  body.m3-clean-mode iframe[src*="highperformanceformat"],
-  body.m3-clean-mode div[style*="z-index: 2147483647"],
-  body.m3-clean-mode div[style*="position: fixed"][style*="top:"] {
-    display: none !important;
+  <!-- M3 Nexus Final All-in-One: Answer Start Lock + Smaller Text + Clean Screen + Full Ask Bar -->
+<style id="m3FinalAllInOneStyle">
+  /* 1. Smaller, clean text inside chat bubbles & cards */
+  main,
+  [class*="chat"],
+  [class*="messages"],
+  [class*="conversation"],
+  [class*="bot"],
+  [class*="assistant"],
+  [class*="message"] {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
   }
 
-  /* 2. Hide large bottom footer box by default; toggle with M³ button */
+  main p,
+  main li,
+  main div,
+  [class*="chat"] p,
+  [class*="chat"] label,
+  [class*="message"] p,
+  [class*="message"] label {
+    font-size: 12.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  main h1, main h2, main h3, main h4,
+  [class*="chat"] h1, [class*="chat"] h2, [class*="chat"] h3, [class*="chat"] h4 {
+    font-size: 14.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 2. Hide floating VPN/ad overlays & large bottom footer box by default */
+  ins,
+  [id*="container-"],
+  iframe[src*="ad"],
+  iframe[src*="monetag"],
+  iframe[src*="highperformanceformat"],
+  div[style*="z-index: 2147483647"],
+  div[style*="position: fixed"][style*="top:"],
   #m3NexusAddonBox {
     display: none !important;
-  }
-  body.m3-drawer-open #m3NexusAddonBox {
-    display: flex !important;
-    position: fixed !important;
-    bottom: 72px !important;
-    right: 12px !important;
-    left: 12px !important;
-    z-index: 99998 !important;
-    background: #141923 !important;
-    border: 1px solid #2d3748 !important;
-    border-radius: 14px !important;
-    padding: 10px 12px !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65) !important;
   }
 
   /* 3. Small floating M³ button */
@@ -1439,145 +1446,121 @@ setInterval(function () {
     height: 30px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(24, 28, 38, 0.9);
+    background: rgba(24, 28, 38, 0.92);
     color: #fbbf24;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    backdrop-filter: blur(6px);
   }
 
-  /* 4. Restore normal horizontal width for Ask anything input box */
-  textarea,
-  input[type="text"],
-  [contenteditable="true"] {
+  /* 4. Full-width Ask input bar with smaller text */
+  textarea[placeholder*="Ask"],
+  textarea[placeholder*="ask"],
+  input[placeholder*="Ask"],
+  input[placeholder*="ask"] {
     width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
     flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 44px !important;
     min-height: 44px !important;
-    max-height: 96px !important;
-    height: 46px !important;
-    border-radius: 22px !important;
+    max-height: 76px !important;
+    background: #1e2025 !important;
+    color: #f3f4f6 !important;
+    border: 1px solid #3a3d47 !important;
+    border-radius: 24px !important;
     padding: 10px 14px !important;
-    font-size: 14px !important;
-    line-height: 1.3 !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
     box-sizing: border-box !important;
     resize: none !important;
   }
 
-  /* 5. Compact horizontal row right above the input bar */
-  #m3AboveAskRow {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    gap: 6px !important;
-    width: 100% !important;
-    padding: 4px 4px 6px !important;
-    scrollbar-width: none !important;
-  }
-  #m3AboveAskRow::-webkit-scrollbar {
-    display: none !important;
-  }
-  .m3-pill-btn {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    background: #1c2029 !important;
-    color: #f3f4f6 !important;
-    border: 1px solid rgba(251, 191, 36, 0.4) !important;
-    border-radius: 999px !important;
-    padding: 5px 10px !important;
-    font-size: 11px !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    cursor: pointer !important;
+  textarea[placeholder*="Ask"]::placeholder,
+  textarea[placeholder*="ask"]::placeholder,
+  input[placeholder*="Ask"]::placeholder,
+  input[placeholder*="ask"]::placeholder {
+    font-size: 11.5px !important;
+    color: #9ca3af !important;
   }
 </style>
 
-<button id="m3MiniHubBtn" title="Info &amp; Links">M³</button>
+<button id="m3MiniHubBtn" title="Toggle Hub">M³</button>
 
 <script>
 (function () {
-  document.body.classList.add("m3-clean-mode");
-
-  var hubBtn = document.getElementById("m3MiniHubBtn");
-  if (hubBtn) {
-    hubBtn.addEventListener("click", function () {
-      var isOpen = document.body.classList.toggle("m3-drawer-open");
-      if (isOpen) {
-        document.body.classList.remove("m3-clean-mode");
-      } else {
-        document.body.classList.add("m3-clean-mode");
+  var btn = document.getElementById("m3MiniHubBtn");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var addon = document.getElementById("m3NexusAddonBox");
+      if (addon) {
+        var shown = addon.style.display === "flex";
+        addon.style.display = shown ? "none" : "flex";
       }
     });
   }
 
-  // Add compact horizontal chips right above the input box without squishing it
-  function addCompactRowAboveInput() {
-    if (document.getElementById("m3AboveAskRow")) return;
-    var box = document.querySelector("textarea, input[type='text']");
-    if (!box || !box.parentElement) return;
-
-    var row = document.createElement("div");
-    row.id = "m3AboveAskRow";
-
-    var chips = [
-      { label: "AI Project", text: "Help me build a clean AI project plan step by step." },
-      { label: "Essay / Letter", text: "Write a clean essay or formal letter on: " },
-      { label: "Tech Trends", text: "Share the latest practical AI & web trends." },
-      { label: "Chat", text: "Let's chat about an idea." }
-    ];
-
-    chips.forEach(function (c) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "m3-pill-btn";
-      b.textContent = c.label;
-      b.addEventListener("click", function () {
-        box.focus();
-        box.value = c.text;
-        box.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-      row.appendChild(b);
-    });
-
-    box.parentElement.insertBefore(row, box);
+  function keepAskRowClean() {
+    var askInput = document.querySelector(
+      "textarea[placeholder*='Ask'], textarea[placeholder*='ask'], input[placeholder*='Ask'], input[placeholder*='ask']"
+    );
+    if (!askInput || !askInput.parentElement) return;
+    askInput.parentElement.style.display = "flex";
+    askInput.parentElement.style.alignItems = "center";
+    askInput.parentElement.style.flexDirection = "row";
+    askInput.parentElement.style.width = "100%";
+    askInput.parentElement.style.gap = "6px";
   }
 
-  // Keep the first line of a new AI response pinned at the top of the screen
-  var prevCount = 0;
-  var pinUntil = 0;
+  // Lock scroll to the FIRST LINE (top) of a newly added AI answer
+  var knownReplyCount = 0;
+  var lockUntilTime = 0;
 
-  function getAiMessages() {
+  function getReplyBlocks() {
     return Array.from(
-      document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg']")
-    ).filter(function (node) {
-      return node.offsetHeight > 45 && node.innerText && node.innerText.trim().length > 15;
+      document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg'], [class*='response']")
+    ).filter(function (el) {
+      return el.offsetHeight > 45 && el.innerText && el.innerText.trim().length > 12;
     });
   }
 
-  function keepStartVisible() {
-    addCompactRowAboveInput();
-    var msgs = getAiMessages();
-    if (!msgs.length) return;
+  function pinAnswerStart() {
+    keepAskRowClean();
 
-    if (msgs.length > prevCount) {
-      prevCount = msgs.length;
-      pinUntil = Date.now() + 2600;
+    var replies = getReplyBlocks();
+    if (!replies.length) return;
+
+    if (replies.length > knownReplyCount) {
+      knownReplyCount = replies.length;
+      lockUntilTime = Date.now() + 4000;
     }
 
-    if (Date.now() < pinUntil) {
-      var latest = msgs[msgs.length - 1];
-      var topOffset = latest.getBoundingClientRect().top + window.scrollY - 76;
-      window.scrollTo({ top: Math.max(0, topOffset), behavior: "auto" });
+    if (Date.now() < lockUntilTime) {
+      var latest = replies[replies.length - 1];
+      var rect = latest.getBoundingClientRect();
+      var headerSpace = 84;
+
+      var targetPageY = window.scrollY + rect.top - headerSpace;
+      window.scrollTo(0, Math.max(0, targetPageY));
+
+      var parent = latest.parentElement;
+      while (parent && parent !== document.body) {
+        var cs = window.getComputedStyle(parent);
+        if ((cs.overflowY === "auto" || cs.overflowY === "scroll") && parent.scrollHeight > parent.clientHeight) {
+          var pRect = parent.getBoundingClientRect();
+          var lRect = latest.getBoundingClientRect();
+          parent.scrollTop += (lRect.top - pRect.top) - 16;
+        }
+        parent = parent.parentElement;
+      }
     }
   }
 
-  setInterval(keepStartVisible, 200);
+  pinAnswerStart();
+  setInterval(pinAnswerStart, 140);
 })();
 </script>
   
