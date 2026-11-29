@@ -1295,5 +1295,6 @@
   setInterval(hideStrayCSS, 500);
 })();
   </script> 
+  <script>setInterval(function(){document.querySelectorAll("body *").forEach(function(el){if(el.children.length===0&&el.textContent.indexOf("madHorseRun")!==-1){el.style.display="none";}});},200);</script>
 </body> 
 </html> 
