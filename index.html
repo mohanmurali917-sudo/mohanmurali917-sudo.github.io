@@ -1394,9 +1394,10 @@ setInterval(function () {
 
 
   
-  <!-- M3 Nexus Final Polish: Compact Chips Above Input + Scroll to First Line of Answer -->
-<style id="m3FinalPolishStyle">
-  /* 1. Hide top floating/banner ad containers by default for clean video */
+  
+<!-- M3 Nexus Clean Video Input + Top Scroll Lock -->
+<style id="m3SafeVideoFix">
+  /* 1. Hide top ad/floating containers by default; toggle with M³ button */
   body.m3-clean-mode ins,
   body.m3-clean-mode [id*="container-"],
   body.m3-clean-mode iframe[src*="ad"],
@@ -1449,63 +1450,51 @@ setInterval(function () {
     backdrop-filter: blur(6px);
   }
 
-  /* 4. Gemini-style rounded input box */
+  /* 4. Restore normal horizontal width for Ask anything input box */
   textarea,
   input[type="text"],
   [contenteditable="true"] {
-    background: #1e2025 !important;
-    color: #f3f4f6 !important;
-    border: 1px solid #343741 !important;
-    border-radius: 24px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
     min-height: 44px !important;
     max-height: 96px !important;
     height: 46px !important;
-    line-height: 1.35 !important;
-    padding: 11px 16px !important;
+    border-radius: 22px !important;
+    padding: 10px 14px !important;
     font-size: 14px !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
-    outline: none !important;
+    line-height: 1.3 !important;
+    box-sizing: border-box !important;
     resize: none !important;
   }
 
-  textarea::placeholder,
-  input[type="text"]::placeholder {
-    color: #9ca3af !important;
+  /* 5. Compact horizontal row right above the input bar */
+  #m3AboveAskRow {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    width: 100% !important;
+    padding: 4px 4px 6px !important;
+    scrollbar-width: none !important;
   }
-
-  /* 5. Clean compact strip right above "Ask anything" */
-  #m3AboveAskStrip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 4px 6px 6px;
-    justify-content: flex-start;
+  #m3AboveAskRow::-webkit-scrollbar {
+    display: none !important;
   }
-  .m3-top-chip {
-    background: rgba(30, 34, 45, 0.95);
-    color: #e5e7eb;
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.2;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .m3-top-chip:active {
-    background: #fbbf24;
-    color: #111827;
-  }
-
-  /* 6. Spacious chat area */
-  main, [class*="chat"], [class*="messages"], [class*="conversation"] {
-    flex: 1 1 auto !important;
-    min-height: 62vh !important;
-    max-height: 76vh !important;
-    overflow-y: auto !important;
-    padding-top: 10px !important;
-    padding-bottom: 18px !important;
+  .m3-pill-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    background: #1c2029 !important;
+    color: #f3f4f6 !important;
+    border: 1px solid rgba(251, 191, 36, 0.4) !important;
+    border-radius: 999px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
   }
 </style>
 
@@ -1527,70 +1516,68 @@ setInterval(function () {
     });
   }
 
-  // Place 4 compact chips neatly right above "Ask anything" input
-  function mountAboveAskChips() {
-    if (document.getElementById("m3AboveAskStrip")) return;
-    var inputEl = document.querySelector("textarea, input[type='text']");
-    if (!inputEl || !inputEl.parentElement) return;
+  // Add compact horizontal chips right above the input box without squishing it
+  function addCompactRowAboveInput() {
+    if (document.getElementById("m3AboveAskRow")) return;
+    var box = document.querySelector("textarea, input[type='text']");
+    if (!box || !box.parentElement) return;
 
-    var strip = document.createElement("div");
-    strip.id = "m3AboveAskStrip";
+    var row = document.createElement("div");
+    row.id = "m3AboveAskRow";
 
-    var items = [
-      { label: "New AI Project", prompt: "Help me plan and build a new AI project step by step." },
-      { label: "Essay / Letter", prompt: "Write a clean, well-structured essay or formal letter on: " },
-      { label: "Tech Trends", prompt: "Share the latest practical AI and web tech trends clearly." },
-      { label: "Quick Chat", prompt: "Let's have a helpful, clear conversation." }
+    var chips = [
+      { label: "AI Project", text: "Help me build a clean AI project plan step by step." },
+      { label: "Essay / Letter", text: "Write a clean essay or formal letter on: " },
+      { label: "Tech Trends", text: "Share the latest practical AI & web trends." },
+      { label: "Chat", text: "Let's chat about an idea." }
     ];
 
-    items.forEach(function (item) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "m3-top-chip";
-      btn.textContent = item.label;
-      btn.addEventListener("click", function () {
-        inputEl.focus();
-        inputEl.value = item.prompt;
-        inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+    chips.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "m3-pill-btn";
+      b.textContent = c.label;
+      b.addEventListener("click", function () {
+        box.focus();
+        box.value = c.text;
+        box.dispatchEvent(new Event("input", { bubbles: true }));
       });
-      strip.appendChild(btn);
+      row.appendChild(b);
     });
 
-    inputEl.parentElement.insertBefore(strip, inputEl);
+    box.parentElement.insertBefore(row, box);
   }
 
-  // Keep the START (first line) of a newly arrived answer visible at the top
-  var lastReplyCount = 0;
-  var lockUntil = 0;
+  // Keep the first line of a new AI response pinned at the top of the screen
+  var prevCount = 0;
+  var pinUntil = 0;
 
-  function findReplies() {
+  function getAiMessages() {
     return Array.from(
       document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg']")
-    ).filter(function (el) {
-      return el.offsetHeight > 40 && el.innerText && el.innerText.trim().length > 10;
+    ).filter(function (node) {
+      return node.offsetHeight > 45 && node.innerText && node.innerText.trim().length > 15;
     });
   }
 
-  function pinFirstLineOfNewAnswer() {
-    mountAboveAskChips();
-    var replies = findReplies();
-    if (!replies.length) return;
+  function keepStartVisible() {
+    addCompactRowAboveInput();
+    var msgs = getAiMessages();
+    if (!msgs.length) return;
 
-    if (replies.length > lastReplyCount) {
-      lastReplyCount = replies.length;
-      lockUntil = Date.now() + 2500;
+    if (msgs.length > prevCount) {
+      prevCount = msgs.length;
+      pinUntil = Date.now() + 2600;
     }
 
-    if (Date.now() < lockUntil) {
-      var newest = replies[replies.length - 1];
-      var rect = newest.getBoundingClientRect();
-      var headerOffset = 78;
-      var targetY = window.scrollY + rect.top - headerOffset;
-      window.scrollTo({ top: Math.max(0, targetY), behavior: "auto" });
+    if (Date.now() < pinUntil) {
+      var latest = msgs[msgs.length - 1];
+      var topOffset = latest.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: Math.max(0, topOffset), behavior: "auto" });
     }
   }
 
-  setInterval(pinFirstLineOfNewAnswer, 200);
+  setInterval(keepStartVisible, 200);
 })();
 </script>
   
