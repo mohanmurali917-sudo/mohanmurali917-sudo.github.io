@@ -1389,6 +1389,83 @@ setInterval(function () {
 
   setInterval(onlyHorseOnWelcome, 250);
 })();
-  </script>
+  </script> 
+  <!-- M3 Nexus Layout Fix: Bigger Chat Area, Auto-Scroll, Compact Search Bar & Small Icon/Footer -->
+<style id="m3LayoutCleanStyle">
+  /* 1. Top ad banner compact height so screen isn't covered */
+  [class*="ad"], [id*="ad"], ins.adsbygoogle, iframe[src*="ad"] {
+    max-height: 44px !important;
+    overflow: hidden !important;
+  }
+
+  /* 2. Make chat/message container taller and cleaner */
+  main, [class*="chat"], [class*="messages"], [class*="conversation"] {
+    flex: 1 1 auto !important;
+    min-height: 52vh !important;
+    max-height: 68vh !important;
+    overflow-y: auto !important;
+    padding-bottom: 14px !important;
+  }
+
+  /* 3. Compact search / input bar */
+  textarea, input[type="text"] {
+    min-height: 38px !important;
+    max-height: 44px !important;
+    height: 40px !important;
+    line-height: 1.25 !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    resize: none !important;
+  }
+
+  /* 4. Compact M3 Nexus footer box into a small clean strip */
+  #m3NexusAddonBox {
+    margin: 6px 0 2px !important;
+    padding: 6px 10px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+  }
+  #m3NexusAddonBox > div:first-child {
+    margin-bottom: 0 !important;
+    font-size: 12px !important;
+  }
+  #m3NexusAddonBox > div:nth-child(2) {
+    display: none !important;
+  }
+  #m3ShareBtn {
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    border-radius: 8px !important;
+    white-space: nowrap !important;
+  }
+</style>
+
+<script>
+(function () {
+  function scrollChatToBottom() {
+    var containers = document.querySelectorAll("main, [class*='chat'], [class*='messages'], [class*='conversation']");
+    containers.forEach(function (box) {
+      if (box.scrollHeight > box.clientHeight) {
+        box.scrollTop = box.scrollHeight;
+      }
+    });
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  }
+
+  var lastLen = 0;
+  setInterval(function () {
+    var txtLen = document.body.innerText ? document.body.innerText.length : 0;
+    if (txtLen !== lastLen) {
+      lastLen = txtLen;
+      scrollChatToBottom();
+    }
+  }, 300);
+})();
+</script>
+  
 </body> 
 </html> 
