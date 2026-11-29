@@ -1393,8 +1393,9 @@ setInterval(function () {
 
 
 
-    <!-- M3 Nexus Gemini-Style Input Bar + Video-Ready Clean UI -->
-<style id="m3GeminiInputAndCleanStyle">
+  
+  <!-- M3 Nexus Final Polish: Compact Chips Above Input + Scroll to First Line of Answer -->
+<style id="m3FinalPolishStyle">
   /* 1. Hide top floating/banner ad containers by default for clean video */
   body.m3-clean-mode ins,
   body.m3-clean-mode [id*="container-"],
@@ -1406,7 +1407,7 @@ setInterval(function () {
     display: none !important;
   }
 
-  /* 2. Hide large bottom M3 Nexus footer box by default; toggle with M³ button */
+  /* 2. Hide large bottom footer box by default; toggle with M³ button */
   #m3NexusAddonBox {
     display: none !important;
   }
@@ -1448,7 +1449,7 @@ setInterval(function () {
     backdrop-filter: blur(6px);
   }
 
-  /* 4. Gemini-style pill/rounded prompt box & clean input */
+  /* 4. Gemini-style rounded input box */
   textarea,
   input[type="text"],
   [contenteditable="true"] {
@@ -1472,13 +1473,38 @@ setInterval(function () {
     color: #9ca3af !important;
   }
 
-  /* 5. Spacious chat area */
+  /* 5. Clean compact strip right above "Ask anything" */
+  #m3AboveAskStrip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 6px 6px;
+    justify-content: flex-start;
+  }
+  .m3-top-chip {
+    background: rgba(30, 34, 45, 0.95);
+    color: #e5e7eb;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .m3-top-chip:active {
+    background: #fbbf24;
+    color: #111827;
+  }
+
+  /* 6. Spacious chat area */
   main, [class*="chat"], [class*="messages"], [class*="conversation"] {
     flex: 1 1 auto !important;
     min-height: 62vh !important;
     max-height: 76vh !important;
     overflow-y: auto !important;
-    padding-top: 8px !important;
+    padding-top: 10px !important;
     padding-bottom: 18px !important;
   }
 </style>
@@ -1501,24 +1527,70 @@ setInterval(function () {
     });
   }
 
-  // Scroll to the START of a newly added AI answer
-  var lastBotCount = 0;
-  function focusStartOfLatestReply() {
-    var replies = document.querySelectorAll(
-      "[class*='bot'], [class*='assistant'], [class*='ai-msg'], [class*='message']"
-    );
+  // Place 4 compact chips neatly right above "Ask anything" input
+  function mountAboveAskChips() {
+    if (document.getElementById("m3AboveAskStrip")) return;
+    var inputEl = document.querySelector("textarea, input[type='text']");
+    if (!inputEl || !inputEl.parentElement) return;
+
+    var strip = document.createElement("div");
+    strip.id = "m3AboveAskStrip";
+
+    var items = [
+      { label: "New AI Project", prompt: "Help me plan and build a new AI project step by step." },
+      { label: "Essay / Letter", prompt: "Write a clean, well-structured essay or formal letter on: " },
+      { label: "Tech Trends", prompt: "Share the latest practical AI and web tech trends clearly." },
+      { label: "Quick Chat", prompt: "Let's have a helpful, clear conversation." }
+    ];
+
+    items.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m3-top-chip";
+      btn.textContent = item.label;
+      btn.addEventListener("click", function () {
+        inputEl.focus();
+        inputEl.value = item.prompt;
+        inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      strip.appendChild(btn);
+    });
+
+    inputEl.parentElement.insertBefore(strip, inputEl);
+  }
+
+  // Keep the START (first line) of a newly arrived answer visible at the top
+  var lastReplyCount = 0;
+  var lockUntil = 0;
+
+  function findReplies() {
+    return Array.from(
+      document.querySelectorAll("[class*='bot'], [class*='assistant'], [class*='ai-msg']")
+    ).filter(function (el) {
+      return el.offsetHeight > 40 && el.innerText && el.innerText.trim().length > 10;
+    });
+  }
+
+  function pinFirstLineOfNewAnswer() {
+    mountAboveAskChips();
+    var replies = findReplies();
     if (!replies.length) return;
 
-    if (replies.length > lastBotCount) {
-      lastBotCount = replies.length;
+    if (replies.length > lastReplyCount) {
+      lastReplyCount = replies.length;
+      lockUntil = Date.now() + 2500;
+    }
+
+    if (Date.now() < lockUntil) {
       var newest = replies[replies.length - 1];
-      if (newest && typeof newest.scrollIntoView === "function") {
-        newest.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      var rect = newest.getBoundingClientRect();
+      var headerOffset = 78;
+      var targetY = window.scrollY + rect.top - headerOffset;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: "auto" });
     }
   }
 
-  setInterval(focusStartOfLatestReply, 350);
+  setInterval(pinFirstLineOfNewAnswer, 200);
 })();
 </script>
   
