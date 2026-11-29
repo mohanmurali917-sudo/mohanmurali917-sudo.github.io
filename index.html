@@ -12,8 +12,40 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="manifest" href="manifest.json" />
   
-  <link rel="canonical" href="https://mohanmurali917-sudo.github.io/" />
-  
+  <link rel="canonical" href="https://mohanmurali917-sudo.github.io/" /> 
+  <style>
+  .dot-popup-menu {
+  display: none;
+  position: fixed;
+  bottom: 72px;
+  left: 14px;
+  background: #141417;
+  border: 1px solid #f59e0b;
+  border-radius: 14px;
+  padding: 8px;
+  z-index: 9999;
+  min-width: 195px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+  flex-direction: column;
+  gap: 6px;
+}
+.dot-popup-menu.open {
+  display: flex;
+}
+.dot-popup-item {
+  background: #1c1c21;
+  color: #fff;
+  border: 1px solid #2e2e36;
+  border-radius: 10px;
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dot-popup-item:active {
+  background: #f59e0b;
+  color: #000;
+}
   <style> 
     @keyframes madHorseRun {
   0% { transform: translateY(0px) rotate(-6deg) scale(1); }
@@ -1162,6 +1194,103 @@
     ) {
       triggerMonetag();
     }
+  });
+})();
+  </script> 
+  <script>
+(function () {
+  var chipTexts = [
+    "Essay / Letter",
+    "Write Code",
+    "Telugu .. English",
+    "More Tools"
+  ];
+
+  function hideTopChips() {
+    document.querySelectorAll("button, a, div, span").forEach(function (el) {
+      if (el.closest(".dot-popup-menu")) return;
+      var t = (el.textContent || "").trim();
+      if (
+        (t === "Essay / Letter" || t === "Write Code" || t === "Telugu .. English") &&
+        el.offsetHeight > 0 &&
+        el.offsetHeight < 70 &&
+        el.children.length <= 2
+      ) {
+        el.style.display = "none";
+      }
+    });
+  }
+
+  function findDotButton() {
+    var all = Array.from(document.querySelectorAll("button, div, span"));
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var txt = (el.textContent || "").trim();
+      var rect = el.getBoundingClientRect();
+      if (
+        (txt === "•" || txt === "·" || txt === "•••") &&
+        rect.width > 15 &&
+        rect.width < 80 &&
+        rect.height > 15 &&
+        rect.height < 80 &&
+        rect.top > window.innerHeight * 0.65 &&
+        rect.left < window.innerWidth * 0.35
+      ) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function fillPrompt(val) {
+    var input = document.querySelector("textarea, input[type='text']");
+    if (input) {
+      input.value = val;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.focus();
+    }
+  }
+
+  function initDotMenu() {
+    hideTopChips();
+    var dotBtn = findDotButton();
+    if (!dotBtn || document.getElementById("m3DotPopupMenu")) return;
+
+    var menu = document.createElement("div");
+    menu.id = "m3DotPopupMenu";
+    menu.className = "dot-popup-menu";
+
+    chipTexts.forEach(function (label) {
+      var item = document.createElement("button");
+      item.type = "button";
+      item.className = "dot-popup-item";
+      item.textContent = label;
+      item.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        fillPrompt(label + ": ");
+        menu.classList.remove("open");
+      });
+      menu.appendChild(item);
+    });
+
+    document.body.appendChild(menu);
+
+    dotBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      hideTopChips();
+      menu.classList.toggle("open");
+    });
+
+    document.addEventListener("click", function (ev) {
+      if (!menu.contains(ev.target) && ev.target !== dotBtn) {
+        menu.classList.remove("open");
+      }
+    });
+  }
+
+  window.addEventListener("load", function () {
+    initDotMenu();
+    setInterval(hideTopChips, 1500);
   });
 })();
   </script>
