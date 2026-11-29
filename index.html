@@ -1390,80 +1390,135 @@ setInterval(function () {
   setInterval(onlyHorseOnWelcome, 250);
 })();
   </script> 
-  <!-- M3 Nexus Layout Fix: Bigger Chat Area, Auto-Scroll, Compact Search Bar & Small Icon/Footer -->
-<style id="m3LayoutCleanStyle">
-  /* 1. Top ad banner compact height so screen isn't covered */
-  [class*="ad"], [id*="ad"], ins.adsbygoogle, iframe[src*="ad"] {
-    max-height: 44px !important;
-    overflow: hidden !important;
+
+
+
+    <!-- M3 Nexus Gemini-Style Input Bar + Video-Ready Clean UI -->
+<style id="m3GeminiInputAndCleanStyle">
+  /* 1. Hide top floating/banner ad containers by default for clean video */
+  body.m3-clean-mode ins,
+  body.m3-clean-mode [id*="container-"],
+  body.m3-clean-mode iframe[src*="ad"],
+  body.m3-clean-mode iframe[src*="monetag"],
+  body.m3-clean-mode iframe[src*="highperformanceformat"],
+  body.m3-clean-mode div[style*="z-index: 2147483647"],
+  body.m3-clean-mode div[style*="position: fixed"][style*="top:"] {
+    display: none !important;
   }
 
-  /* 2. Make chat/message container taller and cleaner */
-  main, [class*="chat"], [class*="messages"], [class*="conversation"] {
-    flex: 1 1 auto !important;
-    min-height: 52vh !important;
-    max-height: 68vh !important;
-    overflow-y: auto !important;
-    padding-bottom: 14px !important;
-  }
-
-  /* 3. Compact search / input bar */
-  textarea, input[type="text"] {
-    min-height: 38px !important;
-    max-height: 44px !important;
-    height: 40px !important;
-    line-height: 1.25 !important;
-    padding: 8px 12px !important;
-    font-size: 14px !important;
-    resize: none !important;
-  }
-
-  /* 4. Compact M3 Nexus footer box into a small clean strip */
+  /* 2. Hide large bottom M3 Nexus footer box by default; toggle with M³ button */
   #m3NexusAddonBox {
-    margin: 6px 0 2px !important;
-    padding: 6px 10px !important;
-    border-radius: 10px !important;
+    display: none !important;
+  }
+  body.m3-drawer-open #m3NexusAddonBox {
     display: flex !important;
+    position: fixed !important;
+    bottom: 72px !important;
+    right: 12px !important;
+    left: 12px !important;
+    z-index: 99998 !important;
+    background: #141923 !important;
+    border: 1px solid #2d3748 !important;
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 8px !important;
-    font-size: 12px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65) !important;
   }
-  #m3NexusAddonBox > div:first-child {
-    margin-bottom: 0 !important;
-    font-size: 12px !important;
+
+  /* 3. Small floating M³ button */
+  #m3MiniHubBtn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 99999;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(24, 28, 38, 0.9);
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
   }
-  #m3NexusAddonBox > div:nth-child(2) {
-    display: none !important;
+
+  /* 4. Gemini-style pill/rounded prompt box & clean input */
+  textarea,
+  input[type="text"],
+  [contenteditable="true"] {
+    background: #1e2025 !important;
+    color: #f3f4f6 !important;
+    border: 1px solid #343741 !important;
+    border-radius: 24px !important;
+    min-height: 44px !important;
+    max-height: 96px !important;
+    height: 46px !important;
+    line-height: 1.35 !important;
+    padding: 11px 16px !important;
+    font-size: 14px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+    outline: none !important;
+    resize: none !important;
   }
-  #m3ShareBtn {
-    padding: 5px 10px !important;
-    font-size: 11px !important;
-    border-radius: 8px !important;
-    white-space: nowrap !important;
+
+  textarea::placeholder,
+  input[type="text"]::placeholder {
+    color: #9ca3af !important;
+  }
+
+  /* 5. Spacious chat area */
+  main, [class*="chat"], [class*="messages"], [class*="conversation"] {
+    flex: 1 1 auto !important;
+    min-height: 62vh !important;
+    max-height: 76vh !important;
+    overflow-y: auto !important;
+    padding-top: 8px !important;
+    padding-bottom: 18px !important;
   }
 </style>
 
+<button id="m3MiniHubBtn" title="Info &amp; Links">M³</button>
+
 <script>
 (function () {
-  function scrollChatToBottom() {
-    var containers = document.querySelectorAll("main, [class*='chat'], [class*='messages'], [class*='conversation']");
-    containers.forEach(function (box) {
-      if (box.scrollHeight > box.clientHeight) {
-        box.scrollTop = box.scrollHeight;
+  document.body.classList.add("m3-clean-mode");
+
+  var hubBtn = document.getElementById("m3MiniHubBtn");
+  if (hubBtn) {
+    hubBtn.addEventListener("click", function () {
+      var isOpen = document.body.classList.toggle("m3-drawer-open");
+      if (isOpen) {
+        document.body.classList.remove("m3-clean-mode");
+      } else {
+        document.body.classList.add("m3-clean-mode");
       }
     });
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   }
 
-  var lastLen = 0;
-  setInterval(function () {
-    var txtLen = document.body.innerText ? document.body.innerText.length : 0;
-    if (txtLen !== lastLen) {
-      lastLen = txtLen;
-      scrollChatToBottom();
+  // Scroll to the START of a newly added AI answer
+  var lastBotCount = 0;
+  function focusStartOfLatestReply() {
+    var replies = document.querySelectorAll(
+      "[class*='bot'], [class*='assistant'], [class*='ai-msg'], [class*='message']"
+    );
+    if (!replies.length) return;
+
+    if (replies.length > lastBotCount) {
+      lastBotCount = replies.length;
+      var newest = replies[replies.length - 1];
+      if (newest && typeof newest.scrollIntoView === "function") {
+        newest.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
-  }, 300);
+  }
+
+  setInterval(focusStartOfLatestReply, 350);
 })();
 </script>
   
