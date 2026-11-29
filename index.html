@@ -1477,7 +1477,34 @@ setInterval(function () {
 
   
 })();
-</script>
+</script> 
+  <style id="m3-force-show-ask">
+  textarea, input[type="text"], input[type="search"], form, [class*="ask"], [class*="search"], [class*="input"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+</style>
+<script>
+(function () {
+  function showHiddenInputs() {
+    document.querySelectorAll("textarea, input, form").forEach(function (el) {
+      if (el.offsetParent === null || getComputedStyle(el).display === "none" || getComputedStyle(el).visibility === "hidden") {
+        el.style.setProperty("display", "block", "important");
+        el.style.setProperty("visibility", "visible", "important");
+        el.style.setProperty("opacity", "1", "important");
+        if (el.parentElement) {
+          el.parentElement.style.setProperty("display", "flex", "important");
+          el.parentElement.style.setProperty("visibility", "visible", "important");
+          el.parentElement.style.setProperty("opacity", "1", "important");
+        }
+      }
+    });
+  }
+  showHiddenInputs();
+  setInterval(showHiddenInputs, 1000);
+})();
+          </script>
     
 </body> 
 </html> 
