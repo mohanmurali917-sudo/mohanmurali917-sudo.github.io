@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M³ Nexus</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: #0d0f14;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #141821;
+      border-bottom: 1px solid #262c3a;
+      flex-wrap: wrap;
+    }
+
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-btn, .badge {
+      background: #1e2433;
+      color: #f3f4f6;
+      border: 1px solid #323b4e;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #fbbf24;
+    }
+
+    /* Chat Area */
+    .chat-area {
+      flex: 1 1 auto;
+      padding: 16px 14px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      max-width: 90%;
+      background: #171b26;
+      border: 1px solid #2a3142;
+      border-radius: 14px;
+      padding: 12px 14px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      max-width: 85%;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 600;
+      border-radius: 14px;
+      padding: 10px 14px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    /* Bottom Dock: Chips + Input Bar */
+    .bottom-dock {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      background: #11151e;
+      border-top: 1px solid #262c3a;
+      padding: 10px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chips-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip-btn {
+      flex: 0 0 auto;
+      background: #1c2230;
+      color: #e5e7eb;
+      border: 1px solid #333d52;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1b202c;
+      border: 1px solid #343e54;
+      border-radius: 18px;
+      padding: 6px 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #364158;
+      background: #242b3b;
+      color: #f9fafb;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .send-btn {
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      font-weight: 700;
+    }
+
+    .chat-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 14px;
+      padding: 6px 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-group">
+        <span class="badge" id="promptCount">0 Prompts</span>
+        <button type="button" class="top-btn" id="menuBtn">≡</button>
+        <span class="brand-title">M³ Nexus</span>
+      </div>
+      <div class="top-group">
+        <button type="button" class="top-btn" id="saveBtn">Save</button>
+        <button type="button" class="top-btn" id="memoryBtn">Memory</button>
+        <button type="button" class="top-btn" id="newBtn">+ New</button>
+      </div>
+    </header>
+
+    <!-- Chat Area -->
+    <main class="chat-area" id="chatArea">
+      <div class="msg-bot">
+        M³ Nexus layout ready. కింద ఉన్న చిప్స్ లేదా ఇన్‌పుట్ బార్ ఉపయోగించి టైప్ చేసి చూడండి.
+      </div>
+    </main>
+
+    <!-- Chips + Input Bar -->
+    <footer class="bottom-dock">
+      <div class="chips-row">
+        <button type="button" class="chip-btn" data-prompt="Essay / Letter: ">Essay / Letter</button>
+        <button type="button" class="chip-btn" data-prompt="Write Code: ">Write Code</button>
+        <button type="button" class="chip-btn" data-prompt="Telugu <-> English: ">Telugu &lt;-&gt; English</button>
+      </div>
+
+      <form class="input-row" id="chatForm">
+        <button type="button" class="icon-btn" id="plusBtn" title="Add">+</button>
+        <input
+          type="text"
+          class="chat-input"
+          id="chatInput"
+          placeholder="Ask anything or paste big text..."
+          autocomplete="off"
+        />
+        <button type="button" class="icon-btn" id="micBtn" title="Mic">Mic</button>
+        <button type="submit" class="icon-btn send-btn" id="sendBtn" title="Send">➤</button>
+      </form>
+    </footer>
+  </div>
+
+  <script>
+    const chatArea = document.getElementById("chatArea");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const promptCountEl = document.getElementById("promptCount");
+    const newBtn = document.getElementById("newBtn");
+    let count = 0;
+
+    function addMessage(text, type) {
+      const div = document.createElement("div");
+      div.className = type === "user" ? "msg-user" : "msg-bot";
+      div.textContent = text;
+      chatArea.appendChild(div);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    document.querySelectorAll(".chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        chatInput.value = btn.dataset.prompt;
+        chatInput.focus();
+      });
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      count += 1;
+      promptCountEl.textContent = `${count} Prompts`;
+      addMessage(val, "user");
+      addMessage(`Received: "${val}". మీ అసలు AI API/logic ని ఇక్కడ కనెక్ట్ చేసుకోవచ్చు.`, "bot");
+      chatInput.value = "";
+    });
+
+    newBtn.addEventListener("click", () => {
+      chatArea.innerHTML = `<div class="msg-bot">New chat started.</div>`;
+    });
+  </script>
+</body>
+  </html>
