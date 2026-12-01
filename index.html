@@ -1456,49 +1456,55 @@ setInterval(function () {
     justify-content: center;
     cursor: pointer;
   }
-
-  
+<style>
+html, body {
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.top {
+  flex-shrink: 0 !important;
+  min-height: 44px !important;
+  max-height: 52px !important;
+  display: flex !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.chat {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+.quick-chips {
+  flex-shrink: 0 !important;
+  min-height: 36px !important;
+  max-height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.bar {
+  flex-shrink: 0 !important;
+  min-height: 48px !important;
+  max-height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  }  
     
 </style>
 
 <button id="m3MiniHubBtn" title="Toggle Hub">M³</button>
 
 <script>
-(function () {
-  var btn = document.getElementById("m3MiniHubBtn");
-  if (btn) {
-    btn.addEventListener("click", function () {
-      var addon = document.getElementById("m3NexusAddonBox");
-      if (addon) {
-        var shown = addon.style.display === "flex";
-        addon.style.display = shown ? "none" : "flex";
-      }
-    });
-  }
+  
+    
+    
 
-
-<style>
-  body {
-    height: 100dvh !important;
-    display: flex !important;
-    flex-direction: column !important;
-    overflow: hidden !important;
-  }
-  .top, .quick-chips, .bar {
-    flex-shrink: 0 !important;
-    position: relative !important;
-    z-index: 20 !important;
-  }
-  .chat {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    overflow-y: auto !important;
-  }
-  .bar {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-</style>
 </body> 
 </html> 
