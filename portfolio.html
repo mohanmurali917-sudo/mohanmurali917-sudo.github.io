@@ -3,138 +3,521 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Madhan Murali Mohan | M³ Nexus Portfolio</title>
+  <title>Madhan Murali Mohan — AI Web Developer &amp; Creator of M³ Nexus</title>
+  <meta name="description" content="Official portfolio of Madhan Murali Mohan, B.Com (Computer Applications) graduate and creator of M³ Nexus (MMM Nexus) — an AI-powered productivity web platform." />
+  <meta name="keywords" content="Madhan Murali Mohan, M3 Nexus, MMM Nexus, M³ Nexus, Portfolio, Frontend Developer, AI Web Developer, B.Com Computer Applications" />
+  <meta name="author" content="Madhan Murali Mohan" />
+  <link rel="canonical" href="https://mohanmurali917-sudo.github.io/portfolio.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Madhan Murali Mohan",
+    "jobTitle": "Web & AI Application Developer",
+    "url": "https://mohanmurali917-sudo.github.io/portfolio.html",
+    "sameAs": [
+      "https://github.com/mohanmurali917-sudo",
+      "https://mohanmurali917-sudo.github.io/"
+    ],
+    "knowsAbout": ["HTML5", "CSS3", "JavaScript", "AI Integration", "Progressive Web Apps", "Responsive UI Design"]
+  }
+  </script>
   <style>
+    :root {
+      --bg: #090c12;
+      --surface: #111622;
+      --surface-2: #171e2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #10b981;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #0d1017;
-      color: #f3f4f6;
-      line-height: 1.6;
-      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.10), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(129, 140, 248, 0.10), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 720px;
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 12, 18, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 920px;
       margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    header {
-      background: linear-gradient(135deg, #161b26, #1f2738);
-      border: 1px solid #2d3748;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-      text-align: center;
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      color: var(--text);
+      text-decoration: none;
     }
-    header h1 {
-      font-size: 24px;
-      color: #ffffff;
-      margin-bottom: 6px;
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
     }
-    header p {
-      font-size: 14px;
-      color: #9ca3af;
+    .nav-links a:hover { color: var(--text); }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
     }
-    .card {
-      background: #141923;
-      border: 1px solid #262e3f;
-      border-radius: 14px;
-      padding: 18px;
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(23, 30, 46, 0.85), rgba(17, 22, 34, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
       margin-bottom: 16px;
     }
-    .card h2 {
-      font-size: 17px;
-      color: #60a5fa;
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
       margin-bottom: 10px;
     }
-    .project {
-      padding: 12px;
-      background: #1a2130;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-    .project h3 {
-      font-size: 15px;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .project p {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 8px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 7px 14px;
-      background: #2563eb;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 13px;
+    .hero-sub {
+      font-size: 16px;
       font-weight: 600;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
     }
-    .tags {
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      padding: 11px 20px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .tag {
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 5px 10px;
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--border-accent); }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .section { margin-bottom: 32px; }
+    .section-header {
+      margin-bottom: 16px;
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color 0.2s ease;
+    }
+    .project-card:hover { border-color: var(--border-accent); }
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .project-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .project-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
       border-radius: 8px;
-      font-size: 12px;
-      color: #e2e8f0;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
     }
+    .project-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px 16px;
+      margin-bottom: 16px;
+    }
+    .feature-list li {
+      font-size: 13px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .feature-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .tech-pill {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .skill-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .skill-box p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Education & Info Card */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .edu-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .edu-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .edu-year {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* Footer */
     footer {
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">Madhan <span>Murali Mohan</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="status-badge">
+        <span class="dot"></span>
+        Open to Web Development, AI Product &amp; Tech Operations Roles
+      </div>
       <h1>Madhan Murali Mohan</h1>
-      <p>Creator &amp; Developer of M³ Nexus (MMM Nexus) | B.Com Computers Graduate</p>
-    </header>
-
-    <div class="card">
-      <h2>About Me</h2>
-      <p style="font-size: 14px; color: #d1d5db;">
-        I am Madhan Murali Mohan, a B.Com Computers graduate passionate about building, customizing, and deploying interactive web applications and AI-powered tools.
+      <div class="hero-sub">Creator &amp; Developer of M³ Nexus (MMM Nexus)</div>
+      <p>
+        B.Com (Computer Applications) graduate focused on building fast, mobile-first AI web applications, intuitive user interfaces, and practical digital productivity tools from concept to live production.
       </p>
-    </div>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://mohanmurali917-sudo.github.io/" target="_blank" rel="noopener">
+          Launch M³ Nexus Live &rarr;
+        </a>
+        <a class="btn-secondary" href="https://github.com/mohanmurali917-sudo" target="_blank" rel="noopener">
+          GitHub Profile
+        </a>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>Featured Projects</h2>
-      <div class="project">
-        <h3>M³ Nexus (MMM Nexus)</h3>
-        <p>An AI-integrated interactive web application with custom animations, utility tools, and mobile-friendly design.</p>
-        <a class="btn" href="https://mohanmurali917-sudo.github.io/" target="_blank">Open M³ Nexus</a>
+    <section class="stats-grid" aria-label="Highlights">
+      <div class="stat-card">
+        <div class="stat-value">M³ Nexus</div>
+        <div class="stat-label">Flagship AI &amp; Productivity Web App</div>
       </div>
-      <div class="project" style="margin-bottom: 0;">
-        <h3>M3 Shield</h3>
-        <p>A PIN-protected companion web application featuring Master PIN security and home-screen install support.</p>
+      <div class="stat-card">
+        <div class="stat-value">Mobile-First</div>
+        <div class="stat-label">Responsive PWA &amp; Lightweight Architecture</div>
       </div>
-    </div>
+      <div class="stat-card">
+        <div class="stat-value">B.Com (CA)</div>
+        <div class="stat-label">2025 Graduate &bull; Business + Computing</div>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2>Skills &amp; Tools</h2>
-      <div class="tags">
-        <span class="tag">HTML5 &amp; CSS3</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">AI Web Integration</span>
-        <span class="tag">GitHub Pages &amp; Netlify</span>
-        <span class="tag">Mobile-First UI</span>
-        <span class="tag">Web Monetization</span>
+    <section class="section" id="projects">
+      <div class="section-header">
+        <div class="section-kicker">Featured Work</div>
+        <h2 class="section-title">Production Projects</h2>
       </div>
-    </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-top">
+            <h3 class="project-title">M³ Nexus (MMM Nexus) — AI Assistant &amp; Productivity Suite</h3>
+            <span class="project-badge">Live Production</span>
+          </div>
+          <p class="project-desc">
+            A lightweight, mobile-first AI web platform built to deliver fast answers, bilingual communication, and structured daily action workflows without heavy bloat.
+          </p>
+          <ul class="feature-list">
+            <li>Multi-Tone AI Engine (Normal, Funny, Hype, Low Battery, Straight)</li>
+            <li>One-tap Reality Check, Simple &amp; Deep explanation modes</li>
+            <li>Structured Action Card extractor for quick execution</li>
+            <li>Natural Telugu–English bilingual translation &amp; daily micro-quests</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">HTML5</span>
+            <span class="tech-pill">CSS3 (100dvh Responsive)</span>
+            <span class="tech-pill">Vanilla JavaScript</span>
+            <span class="tech-pill">AI API Integration</span>
+            <span class="tech-pill">GitHub Pages &amp; SEO</span>
+          </div>
+          <a class="btn-primary" href="https://mohanmurali917-sudo.github.io/" target="_blank" rel="noopener" style="padding: 9px 16px; font-size: 13px;">
+            Explore M³ Nexus &rarr;
+          </a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <h3 class="project-title">M3 Shield — PIN-Protected Companion Web App</h3>
+            <span class="project-badge">Security &amp; PWA</span>
+          </div>
+          <p class="project-desc">
+            A privacy-focused utility web application designed with Master PIN access control, local session protection, and Progressive Web App (PWA) home-screen install support.
+          </p>
+          <ul class="feature-list">
+            <li>Client-side Master PIN authentication flow</li>
+            <li>Installable PWA manifest &amp; service worker caching</li>
+            <li>Clean, distraction-free dark interface</li>
+            <li>Fast offline-ready static architecture</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">PWA Manifest</span>
+            <span class="tech-pill">Service Workers</span>
+            <span class="tech-pill">Local Storage Security</span>
+            <span class="tech-pill">Mobile UI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-header">
+        <div class="section-kicker">Capabilities</div>
+        <h2 class="section-title">Technical &amp; Domain Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Frontend Engineering</h3>
+          <p>Semantic HTML5, Modern CSS3, Responsive Flexbox/Grid Layouts, Mobile-First UI/UX, Dark Mode Systems.</p>
+        </div>
+        <div class="skill-box">
+          <h3>JavaScript &amp; AI Apps</h3>
+          <p>DOM Manipulation, Async API Integration, Prompt Engineering, Interactive Chat Interfaces, PWA Setup.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Deployment &amp; SEO</h3>
+          <p>GitHub Pages, Netlify Hosting, Google Search Console, Sitemaps, Meta &amp; Structured Schema Markup.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Commerce &amp; Operations</h3>
+          <p>B.Com Computer Applications Foundation, Business Communication, Analytical Documentation, Process Execution.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-header">
+        <div class="section-kicker">Academic Background</div>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-card">
+        <div>
+          <h3>Bachelor of Commerce (B.Com) — Computer Applications</h3>
+          <p>Sri Vivekananda Degree College, Kalyandurgam, Anantapur</p>
+        </div>
+        <span class="edu-year">Graduated 2025</span>
+      </div>
+    </section>
 
     <footer>
-      Created &amp; Developed by Madhan Murali Mohan &bull; M³ Nexus
+      <span>&copy; 2026 Madhan Murali Mohan &bull; Built &amp; Maintained with Precision</span>
+      <a href="https://mohanmurali917-sudo.github.io/" target="_blank" rel="noopener">mohanmurali917-sudo.github.io</a>
     </footer>
-  </div>
+
+  </main>
 </body>
   </html>
