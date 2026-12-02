@@ -1536,6 +1536,186 @@ html, body {
     }
   }, true);
 })();
-</script>
+</script> 
+  <!-- M3 Nexus Safe Add-on: Tone (with Funny) + Quest + Reality Check/Simple/Deep/Card -->
+<style>
+  .m3-act-btn {
+    background: #1c1c22 !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(251, 191, 36, 0.35) !important;
+    border-radius: 8px !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    cursor: pointer !important;
+    margin-left: 4px !important;
+    white-space: nowrap !important;
+  }
+  .m3-act-btn:active {
+    background: #fbbf24 !important;
+    color: #000 !important;
+  }
+  #m3ActionModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 16px;
+  }
+  #m3ActionBox {
+    background: #141418;
+    border: 1px solid #fbbf24;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    padding: 16px;
+    color: #f4f4f5;
+    font-size: 13.5px;
+    line-height: 1.5;
+    max-height: 75dvh;
+    overflow-y: auto;
+  }
+</style>
+
+<div id="m3ActionModal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="m3ActionBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="color:#fbbf24;">📋 M³ Structured Action Card</strong>
+      <button type="button" onclick="document.getElementById('m3ActionModal').style.display='none'" style="background:#27272a;color:#fff;border:none;border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
+    </div>
+    <div id="m3ActionContent"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var tones = [
+    { label: '🎭 Normal', prefix: '' },
+    { label: '😂 Funny', prefix: '[Reply in a humorous, witty, friendly dosth style with light comedy] ' },
+    { label: '⚡ Hype', prefix: '[Reply in high-energy, motivating, punchy style] ' },
+    { label: '🔋 Low Battery', prefix: '[Keep it ultra-short, calm, max 3 bullet points] ' },
+    { label: '🎯 Straight', prefix: '[No fluff, direct facts and steps only] ' }
+  ];
+  var toneIdx = 0;
+  var questStreak = parseInt(localStorage.getItem('m3_quest_streak') || '0', 10);
+
+  function sendPrompt(text) {
+    var input = document.querySelector('textarea, input[type="text"]');
+    var sendBtn = document.querySelector('.bar button:last-of-type');
+    if (input) {
+      input.value = text;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      if (sendBtn) sendBtn.click();
+    }
+  }
+
+  function enhanceUI() {
+    var chipsRow = document.querySelector('.quick-chips');
+    if (chipsRow && !chipsRow.dataset.m3Chips) {
+      chipsRow.dataset.m3Chips = '1';
+      var baseChip = chipsRow.querySelector('button');
+      var chipClass = baseChip ? baseChip.className : '';
+
+      var toneChip = document.createElement('button');
+      toneChip.type = 'button';
+      toneChip.className = chipClass;
+      toneChip.textContent = tones[0].label;
+      toneChip.onclick = function() {
+        toneIdx = (toneIdx + 1) % tones.length;
+        toneChip.textContent = tones[toneIdx].label;
+      };
+
+      var questChip = document.createElement('button');
+      questChip.type = 'button';
+      questChip.className = chipClass;
+      questChip.textContent = '🔥 Quest (' + questStreak + ')';
+      questChip.onclick = function() {
+        questStreak += 1;
+        localStorage.setItem('m3_quest_streak', String(questStreak));
+        questChip.textContent = '🔥 Quest (' + questStreak + ')';
+        sendPrompt('Give me 1 quick 60-second practical micro-challenge (coding, AI prompt trick, or smart productivity) that I can finish right now.');
+      };
+
+      chipsRow.appendChild(toneChip);
+      chipsRow.appendChild(questChip);
+    }
+
+    document.querySelectorAll('.ai').forEach(function(msg) {
+      if (msg.dataset.m3Special) return;
+      var acts = msg.querySelector('.acts');
+      if (!acts) return;
+      msg.dataset.m3Special = '1';
+
+      function getCleanText() {
+        var c = msg.cloneNode(true);
+        var a = c.querySelector('.acts');
+        if (a) a.remove();
+        return (c.innerText || '').trim();
+      }
+
+      var rcBtn = document.createElement('button');
+      rcBtn.type = 'button';
+      rcBtn.className = 'm3-act-btn';
+      rcBtn.textContent = '🔍 Reality Check';
+      rcBtn.onclick = function() {
+        sendPrompt('Give a sharp, honest Reality Check on this (risks, blind spots & practical truth): "' + getCleanText().slice(0, 320) + '"');
+      };
+
+      var simpleBtn = document.createElement('button');
+      simpleBtn.type = 'button';
+      simpleBtn.className = 'm3-act-btn';
+      simpleBtn.textContent = '🧒 Simple';
+      simpleBtn.onclick = function() {
+        sendPrompt('Explain this so simply that even a 12-year-old understands in 4 short lines: "' + getCleanText().slice(0, 320) + '"');
+      };
+
+      var deepBtn = document.createElement('button');
+      deepBtn.type = 'button';
+      deepBtn.className = 'm3-act-btn';
+      deepBtn.textContent = '🧠 Deep';
+      deepBtn.onclick = function() {
+        sendPrompt('Give a pro-level deep dive with examples and edge cases on: "' + getCleanText().slice(0, 320) + '"');
+      };
+
+      var cardBtn = document.createElement('button');
+      cardBtn.type = 'button';
+      cardBtn.className = 'm3-act-btn';
+      cardBtn.textContent = '📋 Card';
+      cardBtn.onclick = function() {
+        var lines = getCleanText().split('\n').map(function(l) { return l.trim(); }).filter(Boolean);
+        var html = lines.slice(0, 8).map(function(l) {
+          return '<div style="padding:6px 8px;margin-bottom:6px;background:#1f1f26;border-left:3px solid #fbbf24;border-radius:6px;">' + l.replace(/</g, '&lt;') + '</div>';
+        }).join('');
+        document.getElementById('m3ActionContent').innerHTML = html || 'No content to extract.';
+        document.getElementById('m3ActionModal').style.display = 'flex';
+      };
+
+      acts.appendChild(rcBtn);
+      acts.appendChild(simpleBtn);
+      acts.appendChild(deepBtn);
+      acts.appendChild(cardBtn);
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    var sendBtn = document.querySelector('.bar button:last-of-type');
+    if (sendBtn && (e.target === sendBtn || sendBtn.contains(e.target))) {
+      var input = document.querySelector('textarea, input[type="text"]');
+      var prefix = tones[toneIdx].prefix;
+      if (input && prefix && input.value.trim() && !input.value.startsWith('[')) {
+        input.value = prefix + input.value.trim();
+      }
+    }
+  }, true);
+
+  var chatBox = document.querySelector('.chat');
+  if (chatBox) {
+    new MutationObserver(enhanceUI).observe(chatBox, { childList: true, subtree: true });
+  }
+  setTimeout(enhanceUI, 900);
+})();
+  </script>
 </body> 
 </html> 
