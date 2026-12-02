@@ -1754,28 +1754,31 @@ html, body {
     }
   }, true);
 
-  // 2. Fix '...' (more options) button next to Copy / Redo / Share
+  
+</script> 
+  <!-- M3 Nexus Safe Add-on: Clean Fix for Dot/3-Lines & '...' Menu -->
+<script>
+(function() {
+  // Let original click handlers open menus normally first, then prevent immediate close
   document.addEventListener('click', function(e) {
     var btn = e.target.closest('button');
     if (!btn) return;
-    var label = (btn.textContent || btn.getAttribute('aria-label') || '').trim();
-    if (label === '...' || label === '•••' || label === '⋮' || label.toLowerCase().includes('more')) {
-      var acts = btn.closest('.acts');
-      if (!acts) return;
-      e.stopPropagation();
+    var txt = (btn.textContent || btn.getAttribute('aria-label') || '').trim();
+    var isMoreBtn = (txt === '...' || txt === '•••' || txt === '⋮' || txt.toLowerCase().includes('more'));
+    var isBarDot = btn.closest('.bar') && btn === btn.closest('.bar').querySelector('button');
+    var isTopMenu = btn.closest('.top') && txt.includes('≡');
+
+    if (isMoreBtn || isBarDot || isTopMenu) {
       setTimeout(function() {
-        var menu = acts.querySelector('[class*="menu"], [class*="pop"], [class*="drop"], [role="menu"]') ||
-                   acts.parentElement.querySelector('[class*="menu"], [class*="pop"], [class*="drop"], [role="menu"]');
-        if (menu) {
-          menu.style.display = 'block';
-          menu.style.opacity = '1';
-          menu.style.visibility = 'visible';
-          menu.style.pointerEvents = 'auto';
-          menu.style.zIndex = '99999';
-        }
-      }, 25);
+        document.querySelectorAll('[class*="menu"], [class*="pop"], [class*="drop"], [class*="sheet"], [class*="drawer"], [role="menu"]').forEach(function(el) {
+          var st = getComputedStyle(el);
+          if (st.display !== 'none' && (st.position === 'fixed' || st.position === 'absolute')) {
+            el.style.zIndex = '99999';
+          }
+        });
+      }, 60);
     }
-  }, true);
+  }, false);
 })();
 </script>
 </body> 
