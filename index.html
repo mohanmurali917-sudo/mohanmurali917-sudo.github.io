@@ -1505,6 +1505,37 @@ html, body {
   
     
     
+<!-- M3 Nexus Safe Add-on: Keep Dot Menu Open -->
+<style>
+  /* Popup/menu if rendered inside or near .bar */
+  .bar, .bar * {
+    overflow: visible !important;
+  }
+</style>
 
+<script>
+(function() {
+  document.addEventListener('click', function(e) {
+    var target = e.target;
+    if (!target) return;
+    // If clicking the small dot button in the bottom bar, stop immediate auto-close
+    var bar = target.closest('.bar');
+    if (bar) {
+      var btns = bar.querySelectorAll('button');
+      if (btns.length && (target === btns[0] || btns[0].contains(target))) {
+        e.stopImmediatePropagation();
+        setTimeout(function() {
+          document.querySelectorAll('[class*="menu"], [class*="pop"], [class*="drop"], [class*="sheet"], [role="menu"]').forEach(function(el) {
+            el.style.display = 'block';
+            el.style.opacity = '1';
+            el.style.visibility = 'visible';
+            el.style.zIndex = '9999';
+          });
+        }, 10);
+      }
+    }
+  }, true);
+})();
+</script>
 </body> 
 </html> 
