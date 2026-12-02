@@ -1758,27 +1758,44 @@ html, body {
 </script> 
   <!-- M3 Nexus Safe Add-on: Clean Fix for Dot/3-Lines & '...' Menu -->
 <script>
+<!-- M3 Nexus Safe Add-on: Keep Menus Open After Tap -->
+<script>
 (function() {
-  // Let original click handlers open menus normally first, then prevent immediate close
-  document.addEventListener('click', function(e) {
+  var protectedUntil = 0;
+
+  document.addEventListener('pointerdown', function(e) {
     var btn = e.target.closest('button');
     if (!btn) return;
     var txt = (btn.textContent || btn.getAttribute('aria-label') || '').trim();
-    var isMoreBtn = (txt === '...' || txt === '•••' || txt === '⋮' || txt.toLowerCase().includes('more'));
-    var isBarDot = btn.closest('.bar') && btn === btn.closest('.bar').querySelector('button');
-    var isTopMenu = btn.closest('.top') && txt.includes('≡');
+    var isMore = (txt === '...' || txt === '•••' || txt === '⋮' || txt.toLowerCase().includes('more'));
+    var isDot = !!(btn.closest('.bar') && btn === btn.closest('.bar').querySelector('button'));
+    var isTop = !!(btn.closest('.top') && txt.includes('≡'));
 
-    if (isMoreBtn || isBarDot || isTopMenu) {
+    if (isMore || isDot || isTop) {
+      protectedUntil = Date.now() + 800;
+    }
+  }, true);
+
+  // If another click/touch listener tries to immediately hide visible popups right after opening, restore them once
+  ['click', 'touchend'].forEach(function(evName) {
+    document.addEventListener(evName, function(e) {
+      if (Date.now() > protectedUntil) return;
+      if (e.target.closest('[class*="menu"], [class*="pop"], [class*="drop"], [class*="sheet"], [class*="drawer"], [role="menu"]')) {
+        return;
+      }
       setTimeout(function() {
+        if (Date.now() > protectedUntil) return;
         document.querySelectorAll('[class*="menu"], [class*="pop"], [class*="drop"], [class*="sheet"], [class*="drawer"], [role="menu"]').forEach(function(el) {
-          var st = getComputedStyle(el);
-          if (st.display !== 'none' && (st.position === 'fixed' || st.position === 'absolute')) {
-            el.style.zIndex = '99999';
+          var rect = el.getBoundingClientRect();
+          if (rect.width > 0 || rect.height > 0) {
+            el.style.display = '';
+            el.style.visibility = 'visible';
+            el.style.opacity = '1';
           }
         });
-      }, 60);
-    }
-  }, false);
+      }, 40);
+    }, false);
+  });
 })();
 </script>
 </body> 
