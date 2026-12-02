@@ -1718,12 +1718,17 @@ html, body {
   setTimeout(enhanceUI, 900);
 })();
   </script> 
-  <!-- M3 Nexus Safe Fix: Keep Dot/3-Lines Open & Fix Copy/Redo '...' Menu -->
-<style>
-  .quick-chips button {
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-  }
+  <script>
+    (function() {
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest('button, .btn, .chip, .row, .dot-popup-item');
+        if (!btn) return;
+        
+      }, true);
+    })();
+  </script>
+</body>
+</html>
 </style>
 
 <script>
