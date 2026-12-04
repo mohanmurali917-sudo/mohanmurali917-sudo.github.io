@@ -1700,17 +1700,6 @@ html, body {
     });
   }
 
-  document.addEventListener('click', function(e) {
-    var sendBtn = document.querySelector('.bar button:last-of-type');
-    if (sendBtn && (e.target === sendBtn || sendBtn.contains(e.target))) {
-      var input = document.querySelector('textarea, input[type="text"]');
-      var prefix = tones[toneIdx].prefix;
-      if (input && prefix && input.value.trim() && !input.value.startsWith('[')) {
-        input.value = prefix + input.value.trim();
-      }
-    }
-  }, true);
-
   var chatBox = document.querySelector('.chat');
   if (chatBox) {
     new MutationObserver(enhanceUI).observe(chatBox, { childList: true, subtree: true });
