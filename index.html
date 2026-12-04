@@ -1669,7 +1669,7 @@ html, body {
       simpleBtn.className = 'm3-act-btn';
       simpleBtn.textContent = '🧒 Simple';
       simpleBtn.onclick = function() {
-        sendPrompt('Explain this so simply that even a 12-year-old understands in 4 short lines: "' + getCleanText().slice(0, 320) + '"');
+        sendPrompt('Explain the this so simply that even a 12-year-old understands in 4 short lines: "' + getCleanText().slice(0, 320) + '"');
       };
 
       var deepBtn = document.createElement('button');
@@ -1718,91 +1718,15 @@ html, body {
   setTimeout(enhanceUI, 900);
 })();
   </script> 
-  <script>
+   
+ <script>
     (function() {
       document.addEventListener('click', function(e) {
         var btn = e.target.closest('button, .btn, .chip, .row, .dot-popup-item');
         if (!btn) return;
-        
+        e.stopPropagation();
       }, true);
     })();
   </script>
 </body>
 </html>
-</style>
-
-<script>
-(function() {
-  // 1. Protect 3-lines menu & bottom dot popup from instant auto-close
-  document.addEventListener('click', function(e) {
-    var t = e.target;
-    if (!t) return;
-
-    var isTopMenu = t.closest('.top') && (t.textContent || '').includes('≡');
-    var bar = t.closest('.bar');
-    var firstBarBtn = bar ? bar.querySelector('button') : null;
-    var isDotBtn = firstBarBtn && (t === firstBarBtn || firstBarBtn.contains(t));
-
-    if (isTopMenu || isDotBtn) {
-      e.stopPropagation();
-      setTimeout(function() {
-        document.querySelectorAll('[class*="drawer"], [class*="sidebar"], [class*="menu"], [class*="pop"], [class*="drop"], [class*="sheet"], [role="menu"]').forEach(function(el) {
-          var cs = getComputedStyle(el);
-          if (cs.position === 'fixed' || cs.position === 'absolute') {
-            el.style.display = (el.tagName === 'UL' || el.getAttribute('role') === 'menu') ? 'block' : (cs.display === 'none' ? 'block' : cs.display);
-            el.style.opacity = '1';
-            el.style.visibility = 'visible';
-            el.style.pointerEvents = 'auto';
-            el.style.zIndex = '99998';
-          }
-        });
-      }, 30);
-    }
-  }, true);
-
-  
-</script> 
-  <!-- M3 Nexus Safe Add-on: Clean Fix for Dot/3-Lines & '...' Menu -->
-<script>
-<!-- M3 Nexus Safe Add-on: Keep Menus Open After Tap -->
-<script>
-(function() {
-  var protectedUntil = 0;
-
-  document.addEventListener('pointerdown', function(e) {
-    var btn = e.target.closest('button');
-    if (!btn) return;
-    var txt = (btn.textContent || btn.getAttribute('aria-label') || '').trim();
-    var isMore = (txt === '...' || txt === '•••' || txt === '⋮' || txt.toLowerCase().includes('more'));
-    var isDot = !!(btn.closest('.bar') && btn === btn.closest('.bar').querySelector('button'));
-    var isTop = !!(btn.closest('.top') && txt.includes('≡'));
-
-    if (isMore || isDot || isTop) {
-      protectedUntil = Date.now() + 800;
-    }
-  }, true);
-
-  // If another click/touch listener tries to immediately hide visible popups right after opening, restore them once
-  ['click', 'touchend'].forEach(function(evName) {
-    document.addEventListener(evName, function(e) {
-      if (Date.now() > protectedUntil) return;
-      if (e.target.closest('[class*="menu"], [class*="pop"], [class*="drop"], [class*="sheet"], [class*="drawer"], [role="menu"]')) {
-        return;
-      }
-      setTimeout(function() {
-        if (Date.now() > protectedUntil) return;
-        document.querySelectorAll('[class*="menu"], [class*="pop"], [class*="drop"], [class*="sheet"], [class*="drawer"], [role="menu"]').forEach(function(el) {
-          var rect = el.getBoundingClientRect();
-          if (rect.width > 0 || rect.height > 0) {
-            el.style.display = '';
-            el.style.visibility = 'visible';
-            el.style.opacity = '1';
-          }
-        });
-      }, 40);
-    }, false);
-  });
-})();
-</script>
-</body> 
-</html> 
