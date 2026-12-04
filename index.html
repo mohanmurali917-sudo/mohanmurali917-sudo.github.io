@@ -1704,7 +1704,28 @@ html, body {
   if (chatBox) {
     new MutationObserver(enhanceUI).observe(chatBox, { childList: true, subtree: true });
   }
-  setTimeout(enhanceUI, 900);
+  setTimeout(enhanceUI, 900); 
+  (function() {
+  var menuGuardUntil = 0;
+  var menuSelector = '[class*="menu"], [class*="popup"], [class*="drawer"], [class*="dropdown"], [class*="modal"]';
+
+  document.addEventListener('pointerdown', function(e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var label = ((btn.textContent || '') + ' ' + (btn.getAttribute('aria-label') || '') + ' ' + (btn.title || '')).trim();
+    if (label.indexOf('≡') !== -1 || label.indexOf('...') !== -1 || btn.closest('.bar')) {
+      menuGuardUntil = Date.now() + 900;
+    }
+  }, true);
+
+  document.addEventListener('click', function(e) {
+    if (Date.now() > menuGuardUntil) return;
+    if (e.target.closest(menuSelector)) return;
+    var btn = e.target.closest('button');
+    if (btn) return;
+    e.stopImmediatePropagation();
+  }, true);
+})();
 })();
   </script> 
 
