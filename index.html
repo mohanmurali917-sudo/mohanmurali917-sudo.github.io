@@ -1725,8 +1725,9 @@ html, body {
     if (btn) return;
     e.stopImmediatePropagation();
   }, true);
+})(); 
 })();
-})();
+  document.querySelectorAll('[class*="dot"], [id*="dot"]').forEach(el => el.style.display = 'none');
   </script> 
 
 </body>
