@@ -82,3 +82,626 @@
       align-items: center;
       gap: 16px;
       font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .card.hide {
+      display: none;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+
+    .pill-blue {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .stack span {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-btns .btn {
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .skill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .skill strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+
+    .skill small {
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: block;
+      line-height: 1.45;
+    }
+
+    .edu-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .edu-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .modal ul {
+      margin: 0 0 18px 18px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      display: grid;
+      gap: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Madhan Murali Mohan</a>
+      <nav class="nav-links">
+        <a href="#projects">Apps</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">
+        <span class="dot"></span>
+        <span>B.Com (Computer Applications) • 2025 Graduate</span>
+      </div>
+      <h1>Mobile-first web apps &amp; everyday digital tools.</h1>
+      <p>
+        I build lightweight, practical web applications using HTML, CSS, and JavaScript — focusing on clean mobile usability, browser debugging, and live deployment.
+      </p>
+      <div class="actions">
+        <a href="#projects" class="btn btn-primary">Open Live Apps ↓</a>
+        <a href="https://github.com/mohanmurali917-sudo" class="btn btn-ghost">GitHub ↗</a>
+        <button type="button" class="btn btn-ghost" onclick="copyValue('https://mohanmurali917-sudo.github.io/portfolio.html', 'Portfolio link copied!')">Copy Portfolio Link</button>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-top">
+        <h2>My Live Apps</h2>
+        <div class="tabs">
+          <button type="button" class="tab active" data-filter="all">All</button>
+          <button type="button" class="tab" data-filter="ai">AI &amp; Assistant</button>
+          <button type="button" class="tab" data-filter="utility">Utilities</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-cat="ai">
+          <div>
+            <div class="card-head">
+              <span class="pill">Flagship App</span>
+              <span style="font-size:0.76rem;color:var(--muted);">01</span>
+            </div>
+            <h3>M³ Nexus</h3>
+            <p>
+              Mobile-first AI assistant &amp; daily workflow web app built for quick answers, bilingual flow, and structured action cards.
+            </p>
+            <div class="stack">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Mobile UI</span>
+            </div>
+          </div>
+          <div class="card-btns">
+            <a href="https://mohanmurali917-sudo.github.io/?v=55" class="btn btn-primary">Open App ↗</a>
+            <button type="button" class="btn btn-ghost" onclick="openDetails('nexus')">Details</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="utility">
+          <div>
+            <div class="card-head">
+              <span class="pill pill-blue">Security &amp; PWA</span>
+              <span style="font-size:0.76rem;color:var(--muted);">02</span>
+            </div>
+            <h3>M³ Shield</h3>
+            <p>
+              Offline password protection &amp; strong password generator with local browser storage for fast everyday access.
+            </p>
+            <div class="stack">
+              <span>HTML5</span>
+              <span>LocalStorage</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+          <div class="card-btns">
+            <a href="https://mohanmurali917-sudo.github.io/m3-shield/" class="btn btn-primary">Open App ↗</a>
+            <button type="button" class="btn btn-ghost" onclick="openDetails('shield')">Details</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="utility">
+          <div>
+            <div class="card-head">
+              <span class="pill">Live Link Hub</span>
+              <span style="font-size:0.76rem;color:var(--muted);">03</span>
+            </div>
+            <h3>Bookmark Link Hub</h3>
+            <p>
+              Fast, clean bookmark &amp; quick-link organizer with persistent browser storage so important links stay one tap away.
+            </p>
+            <div class="stack">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>LocalStorage</span>
+            </div>
+          </div>
+          <div class="card-btns">
+            <a href="https://mohanmurali917-sudo.github.io/bookmark-link-hub/" class="btn btn-primary">Open App ↗</a>
+            <button type="button" class="btn btn-ghost" onclick="openDetails('bookmarks')">Details</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="grid-2">
+        <div class="box">
+          <h2>Skills &amp; Workflow</h2>
+          <div class="skills-grid">
+            <div class="skill">
+              <strong>Frontend Basics</strong>
+              <small>Semantic HTML5, responsive CSS layouts, mobile-first design.</small>
+            </div>
+            <div class="skill">
+              <strong>JavaScript &amp; Storage</strong>
+              <small>DOM events, UI state, LocalStorage persistence, API usage.</small>
+            </div>
+            <div class="skill">
+              <strong>Hosting &amp; Debugging</strong>
+              <small>GitHub Pages, Netlify, routing/404 fixes, browser checks.</small>
+            </div>
+            <div class="skill">
+              <strong>Communication</strong>
+              <small>Clear documentation, bilingual support, structured workflows.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="box" id="education">
+          <h2>Education</h2>
+          <div class="edu-item">
+            <strong>B.Com (Computer Applications)</strong>
+            <p>Sri Vivekananda Degree College, Kalyandurgam, Anantapur</p>
+            <p style="margin-top:6px;color:#93c5fd;font-weight:600;">Graduated: 2025</p>
+          </div>
+          <div class="edu-item">
+            <strong>Target Roles</strong>
+            <p>Technical Support, Web Operations, QA / Troubleshooting, Frontend Trainee</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© 2026 Madhan Murali Mohan</span>
+      <span>github.com/mohanmurali917-sudo</span>
+    </div>
+  </footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeOnBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <ul id="modalPoints"></ul>
+      <div class="actions">
+        <a id="modalLink" href="#" class="btn btn-primary">Launch App ↗</a>
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.card');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cat = tab.dataset.filter;
+
+        cards.forEach((card) => {
+          card.classList.toggle('hide', cat !== 'all' && card.dataset.cat !== cat);
+        });
+      });
+    });
+
+    const projectInfo = {
+      nexus: {
+        title: 'M³ Nexus — AI Assistant & Productivity App',
+        desc: 'Designed for fast mobile interaction with clean menus, structured prompts, and daily utility workflows.',
+        points: [
+          'Built with responsive 100dvh mobile layout',
+          'Supports quick prompt modes & bilingual flow',
+          'Iteratively refined for real-device usability'
+        ],
+        url: 'https://mohanmurali917-sudo.github.io/?v=55'
+      },
+      shield: {
+        title: 'M³ Shield — Offline Password Protection',
+        desc: 'Offline password vault & strong password generator saved locally in browser storage.',
+        points: [
+          'Quick password generator & local save',
+          'Dark mobile-friendly interface',
+          'Live on GitHub Pages'
+        ],
+        url: 'https://mohanmurali917-sudo.github.io/m3-shield/'
+      },
+      bookmarks: {
+        title: 'Bookmark Link Hub',
+        desc: 'Simple, fast link hub to save and open important URLs without clutter.',
+        points: [
+          'Add, organize, and remove links smoothly',
+          'Saved directly in browser LocalStorage',
+          'Live on GitHub Pages for instant access'
+        ],
+        url: 'https://mohanmurali917-sudo.github.io/bookmark-link-hub/'
+      }
+    };
+
+    function openDetails(key) {
+      const info = projectInfo[key];
+      if (!info) return;
+      document.getElementById('modalTitle').textContent = info.title;
+      document.getElementById('modalDesc').textContent = info.desc;
+      const ul = document.getElementById('modalPoints');
+      ul.innerHTML = '';
+      info.points.forEach((pt) => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        ul.appendChild(li);
+      });
+      const linkEl = document.getElementById('modalLink');
+      linkEl.href = info.url;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function closeOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    function copyValue(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
+        showToast(msg);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+              </html>
